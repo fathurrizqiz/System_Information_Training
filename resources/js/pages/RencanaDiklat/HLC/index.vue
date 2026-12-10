@@ -1,6 +1,5 @@
 <script setup lang="ts">
 // import HeaderMenu from '@/components/HeaderMenu.vue';
-import Input from '@/components/ui/input/Input.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import ProgramModal from '@/pages/RencanaDiklat/HLC/ProgramModal.vue';
 import { type BreadcrumbItem } from '@/types';
@@ -8,6 +7,7 @@ import { Head, router, usePage, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import { formatDate } from '@/helpers/date';
+import Input from '@/components/ui/input/Input.vue';
 
 // --- Breadcrumbs & Menu ---
 const breadcrumbs: BreadcrumbItem[] = [
@@ -962,7 +962,7 @@ const generateReport = (id: number, jenis: string) => {
                 </p>
             </div>
 
-            <!-- ============================================== -->
+            ==============================================
             <!-- Modal Tambah Program -->
             <!-- ============================================== -->
             <!-- REfactore -->
@@ -1015,7 +1015,7 @@ const generateReport = (id: number, jenis: string) => {
                                         class="mb-1 block text-sm font-medium text-slate-700"
                                         >Tahun</label
                                     >
-                                    <input
+                                    <Input
                                         v-model="newProgram.tahun"
                                         type="number"
                                         class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm placeholder-slate-400 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"

@@ -368,7 +368,7 @@ const kirimNotifikasi = (id: number, tipe: string) => {
                     Tambah Program
                 </button>
                 
-                <form
+                <!-- <form
                     class="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center"
                     @submit.prevent="importDiklat"
                 >
@@ -398,7 +398,7 @@ const kirimNotifikasi = (id: number, tipe: string) => {
                     >
                         {{ importForm.processing ? 'Mengimpor...' : 'Impor Data' }}
                     </button>
-                </form>
+                </form> -->
             </div>
             <div class="flex flex-col gap-3 md:flex-row md:items-center">
                 <Input

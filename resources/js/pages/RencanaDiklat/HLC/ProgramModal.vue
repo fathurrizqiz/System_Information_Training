@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { toast } from 'vue3-toastify';
+import Input from '@/components/ui/input/Input.vue';
 
 const props = defineProps<{
     show: boolean;
@@ -56,11 +57,11 @@ const submit = () => {
             <div class="p-6 space-y-4">
                 <div>
                     <label class="block text-sm font-medium">Nama Program</label>
-                    <input v-model="form.nama_program" type="text" class="w-full rounded-lg border-slate-300" />
+                    <Input v-model="form.nama_program" type="text" class="w-full rounded-lg border-slate-300" />
                 </div>
                 <div>
                     <label class="block text-sm font-medium">Tahun</label>
-                    <input v-model="form.tahun" type="number" class="w-full rounded-lg border-slate-300" />
+                    <Input v-model="form.tahun" type="number" class="w-full rounded-lg border-slate-300" />
                 </div>
             </div>
             <div class="flex justify-end gap-3 bg-slate-50 px-6 py-4">

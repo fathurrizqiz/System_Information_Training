@@ -26,7 +26,7 @@ class DiklatInternalController extends Controller
                     ->orWhereHas('details', function ($query) use ($search) {
                         $query->where('nama_diklat', 'ILIKE', "%{$search}%");
                     });
-            })
+            })->latest()
             ->get();
 
         $templates = WaTemplate::all(['id', 'nama_template', 'slug']);
