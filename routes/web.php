@@ -274,7 +274,8 @@ Route::middleware(['auth'])->group(function () {
     // Search
     Route::get('/searchAll', [SearchController::class, 'index'])->name('search.index');
     Route::post('/execute', [SearchController::class, 'search'])->name('search.execute');
-    
+
+
 });
 
 require __DIR__ . '/settings.php';

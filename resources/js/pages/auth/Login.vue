@@ -112,9 +112,15 @@
                 <!-- Help/Support Link -->
                 <p class="mt-8 text-center text-xs text-slate-400">
                     Kendala akun?
-                    <a href="#" class="text-slate-600 underline"
-                        >Hubungi Admin Diklat</a
+                    <!-- <button
+                        @click="forgotPassword"
+                        class="font-medium text-blue-600 hover:underline"
                     >
+                        Reset Password
+                    </button> -->
+                    <a href="/lupa-password" class="font-medium text-blue-600 hover:underline">
+                        Reset Password
+                    </a>
                 </p>
             </div>
 
@@ -184,4 +190,9 @@ const handleLogin = () => {
 };
 
 const showPassword = ref(false);
+
+function forgotPassword() {
+    // Redirect to the forgot password page
+    window.location.href = route('password.request');
+}
 </script>
