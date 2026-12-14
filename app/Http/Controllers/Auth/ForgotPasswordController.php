@@ -126,8 +126,10 @@ class ForgotPasswordController extends Controller
 
         event(new PasswordReset($user));
 
-        // return to_route('login')->with('status', 'Kata sandi berhasil direset.');
-        // return redirect()->with('status', 'Kata sandi berhasil direset. Silakan login dengan kata sandi baru Anda.');
+        return to_route('login')->with(
+            'status',
+            'Kata sandi berhasil direset. Silakan login dengan kata sandi baru Anda.',
+        );
     }
 
     private function findUserWithValidToken(string $email, string $token): ?User

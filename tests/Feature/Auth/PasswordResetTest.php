@@ -29,7 +29,7 @@ test('reset password page can be rendered', function () {
     $response = $this->get(route('password.request'));
 
     $response->assertOk()->assertInertia(
-        fn ($page) => $page->component('auth/EmailConfirm'),
+        fn($page) => $page->component('auth/EmailConfirm'),
     );
 });
 
@@ -56,6 +56,23 @@ test('reset link is sent to the email associated with the user NRP', function ()
 
     expect($token)->not->toBeNull();
     expect(DB::table('password_reset_tokens')->where('nrp', '10001')->exists())->toBeTrue();
+});
+
+test('password reset email uses the system logo branding', function () {
+    $notification = new PasswordResetLinkNotification(
+        'test-token',
+        'employee@example.com',
+        60,
+    );
+
+    $mail = $notification->toMail((object) []);
+    $html = view($mail->view, $mail->viewData)->render();
+
+    expect($mail->view)->toBe('email.password-reset')
+        ->and($mail->viewData['logoUrl'])->toContain('diklat_template/logo_sistem/icon_baru.png')
+        ->and($html)->toContain('src="' . $mail->viewData['logoUrl'] . '"')
+        ->and($mail->viewData['resetUrl'])->toContain('/reset-password/test-token')
+        ->and($mail->viewData['expires'])->toBe(60);
 });
 
 test('unknown email gets the same generic response without a notification', function () {

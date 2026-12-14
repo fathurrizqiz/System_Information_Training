@@ -22,12 +22,13 @@ class PasswordResetLinkNotification extends Notification
     {
         return (new MailMessage)
             ->subject('Tautan Reset Kata Sandi')
-            ->line('Kami menerima permintaan untuk mereset kata sandi akun Anda.')
-            ->action('Reset Kata Sandi', route('password.reset', [
-                'token' => $this->token,
-                'email' => $this->email,
-            ]))
-            ->line("Tautan ini berlaku selama {$this->expires} menit.")
-            ->line('Jika Anda tidak meminta reset kata sandi, abaikan email ini.');
+            ->view('email.password-reset', [
+                'logoUrl' => asset('/diklat_template/logo_sistem/icon_baru.png'),
+                'resetUrl' => route('password.reset', [
+                    'token' => $this->token,
+                    'email' => $this->email,
+                ]),
+                'expires' => $this->expires,
+            ]);
     }
 }
