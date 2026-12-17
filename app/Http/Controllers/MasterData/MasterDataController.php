@@ -94,7 +94,7 @@ class MasterDataController extends Controller
             'totals' => [
                 'totalKaryawan' => $totalKaryawan,
                 'byCategory' => collect($kategoriList)->mapWithKeys(fn($cat) => [
-                    $cat => MasterDataModels::where('klinis_non_klinis', $cat)->count()
+                    $cat => Karyawans::where('klinis_non_klinis', $cat)->count()
                 ])
             ],
             'targetJam' => $targetJam,
