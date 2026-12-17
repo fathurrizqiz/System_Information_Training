@@ -85,8 +85,8 @@ class MasterDataController extends Controller
             });
 
         // Logika statistik kategori dan target jam (tetap sama)
-        $totalKaryawan = MasterDataModels::count();
-        $kategoriList = MasterDataModels::distinct()->pluck('klinis_non_klinis')->toArray();
+        $totalKaryawan = Karyawans::count();
+        $kategoriList = Karyawans::distinct()->pluck('klinis_non_klinis')->toArray();
         $targetJam = TargetJamModels::pluck('target_jam', 'kategori')->toArray();
 
         return Inertia::render('MasterData/index', [
