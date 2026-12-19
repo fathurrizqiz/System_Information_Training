@@ -283,15 +283,9 @@ const downloadExcel = () => {
     window.open(url, '_blank');
 };
 const downloadExcelBagian = (namaBagian: string) => {
-    router.get(route('laporan.diklat.database.bagian', { 
-        onSuccess: () => {
-                toast.success('Program berhasil didownload!');
-            },
-    }), {
-        months: selectedMonths.value,
-        bagian: namaBagian,
-        
-    });
+    const params = new URLSearchParams({ bagian: namaBagian });
+    const url = `${route('laporan.diklat.database.bagian')}?${params.toString()}`;
+    window.open(url, '_blank');
 };
 </script>
 
