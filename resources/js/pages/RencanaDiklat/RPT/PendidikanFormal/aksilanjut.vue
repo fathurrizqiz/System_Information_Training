@@ -3,6 +3,7 @@ import Input from '@/components/ui/input/Input.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { BreadcrumbItem } from '@/types';
 import { Head, router, usePage } from '@inertiajs/vue3';
+import { useClipboard } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 
@@ -43,6 +44,8 @@ const props = defineProps<{
     templates: any[];
 }>();
 
+const { copy, isSupported } = useClipboard();
+
 const periodeStorageKey = `diklat:selected-periode:${props.detail_id}`;
 const storedPeriodeId =
     typeof window !== 'undefined'
@@ -79,6 +82,20 @@ const validasiStarted = computed(() => {
     const data = props.ValidasiStart || [];
     return new Set(data.map((id) => String(id)));
 });
+
+async function copyToken(token: string) {
+    if (!isSupported.value) {
+        toast.error('Browser tidak mendukung fitur salin.');
+        return;
+    }
+
+    try {
+        await copy(token);
+        toast.success('Link berhasil disalin.');
+    } catch {
+        toast.error('Gagal menyalin link.');
+    }
+}
 
 function start() {
     if (!selectedPeriode.value) {
@@ -468,26 +485,42 @@ function goToPostTest() {
             </div>
 
             <div
-                class="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm"
+                class="mb-6 rounded-lg m-3 border border-gray-200 bg-white p-5 shadow-sm"
             >
                 <div>
                     <h3 class="font-semibold">Link Pree-Test :</h3>
                     <div v-if="token_link?.pree">
-                        <a :href="token_link.pree">{{ token_link.pree }}</a>
+                        <button
+                            type="button"
+                            class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"
+                            @click="copyToken(token_link.pree)"
+                        >
+                            Salin Link Pre-Test
+                        </button>
                     </div>
                 </div>
                 <div>
                     <h3 class="font-semibold">Link Post-Test :</h3>
                     <div v-if="token_link?.post">
-                        <a :href="token_link.post">{{ token_link.post }}</a>
+                        <button
+                            type="button"
+                            class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"
+                            @click="copyToken(token_link.post)"
+                        >
+                            Salin Link Post-Test
+                        </button>
                     </div>
                 </div>
                 <div>
                     <h3 class="font-semibold">Link Evaluasi :</h3>
                     <div v-if="token_link?.evaluasi">
-                        <a :href="token_link.evaluasi">{{
-                            token_link.evaluasi
-                        }}</a>
+                        <button
+                            type="button"
+                            class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"
+                            @click="copyToken(token_link.evaluasi)"
+                        >
+                            Salin Link Evaluasi
+                        </button>
                     </div>
                 </div>
             </div>

@@ -98,7 +98,7 @@ const today = new Date().toISOString().split("T")[0]
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="m-5">
             <h2 class="mb-5 text-xl font-bold">Periode Pelaksanaan</h2>
-            <p>DETAIL ID: {{ props.detail_id }}</p>
+            <!-- <p>DETAIL ID: {{ props.detail_id }}</p> -->
 
             <!-- FORM TAMBAH PERIODE -->
             <div class="mb-8 grid grid-cols-3 gap-5">

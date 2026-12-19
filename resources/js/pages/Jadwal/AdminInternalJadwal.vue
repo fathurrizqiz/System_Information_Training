@@ -24,6 +24,7 @@ interface Jadwal {
     peserta?: Peserta[];
     hlc?: any[];
     eksternal?: any[];
+    aksi?: boolean;
     kehadiranHariIni?: Kehadiran | null;
     token_links?: {
         pree?: string | null;
@@ -376,7 +377,7 @@ const absenHariIniHLC = (hlc: any) => {
                 </div>
             </div>
             <div class="flex gap-3">
-                <button
+                <!-- <button
                     v-if="roles.includes('admin_diklat')"
                     @click="goHP"
                     class="flex w-48 justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400 bg-[length:200%_100%] bg-left py-3 font-semibold text-white shadow-lg transition-all duration-500 hover:scale-[1.01] hover:bg-right"
@@ -404,7 +405,7 @@ const absenHariIniHLC = (hlc: any) => {
                         <path d="M12 18h.01" />
                     </svg>
                     Tambah Nomor HP
-                </button>
+                </button> -->
                 <button
                     class="flex w-28 justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 via-cyan-500 to-emerald-400 bg-[length:200%_100%] bg-left py-3 font-semibold text-white shadow-lg transition-all duration-500 hover:scale-[1.01] hover:bg-right"
                     @click="history"
@@ -621,6 +622,95 @@ const absenHariIniHLC = (hlc: any) => {
                                     >
                                         {{ formatDate(item.tanggal!) }}
                                     </p>
+                                </div>
+                            </div>
+                            <div
+                                class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 text-xs dark:border-slate-800"
+                            >
+                                <div>
+                                    <p
+                                        class="mb-1 text-[10px] font-bold text-slate-400 uppercase"
+                                    >
+                                        Link Zoom
+                                    </p>
+                                    <a
+                                        v-if="item.meeting?.link_zoom"
+                                        :href="item.meeting.link_zoom"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center rounded-md bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700"
+                                    >
+                                        Gabung Zoom
+                                    </a>
+                                    <span v-else class="text-slate-500">-</span>
+                                </div>
+                                <div>
+                                    <p
+                                        class="mb-1 text-[10px] font-bold text-slate-400 uppercase"
+                                    >
+                                        Test
+                                    </p>
+                                    <span
+                                        v-if="!item.aksi"
+                                        class="text-xs text-gray-400 italic"
+                                    >
+                                        Belum dimulai
+                                    </span>
+                                    <template v-else>
+                                        <a
+                                            v-if="
+                                                !item.user_status?.pree_done &&
+                                                item.token_links?.pree
+                                            "
+                                            :href="item.token_links.pree"
+                                            target="_blank"
+                                            class="inline-flex rounded bg-blue-600 px-3 py-2 text-xs text-white shadow-sm hover:bg-blue-700"
+                                        >
+                                            Mulai Pre-Test
+                                        </a>
+                                        <a
+                                            v-else-if="
+                                                item.user_status?.pree_done &&
+                                                !item.user_status?.post_done &&
+                                                item.token_links?.post
+                                            "
+                                            :href="item.token_links.post"
+                                            target="_blank"
+                                            class="inline-flex rounded bg-emerald-600 px-3 py-2 text-xs text-white shadow-sm hover:bg-emerald-700"
+                                        >
+                                            Mulai Post-Test
+                                        </a>
+                                        <a
+                                            v-else-if="
+                                                item.user_status?.post_done &&
+                                                item.token_links?.evaluasi
+                                            "
+                                            :href="item.token_links.evaluasi"
+                                            target="_blank"
+                                            class="inline-flex rounded bg-purple-600 px-3 py-2 text-xs text-white shadow-sm hover:bg-purple-700"
+                                        >
+                                            Isi Evaluasi
+                                        </a>
+                                        <span
+                                            v-else
+                                            class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600"
+                                        >
+                                            <svg
+                                                class="h-4 w-4"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M5 13l4 4L19 7"
+                                                />
+                                            </svg>
+                                            Selesai
+                                        </span>
+                                    </template>
                                 </div>
                             </div>
                         </div>
